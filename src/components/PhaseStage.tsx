@@ -47,5 +47,7 @@ export function PhaseStage({
       return <Phase5RolePuzzle role={role} projectorMode={projectorMode} />;
     case 'phase-6':
       return <Phase6Synthesis role={role} projectorMode={projectorMode} />;
+    default:
+      return null;
   }
 }

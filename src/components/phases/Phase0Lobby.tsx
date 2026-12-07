@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
@@ -36,6 +36,11 @@ export function Phase0Lobby({ role, projectorMode = false }: Phase0LobbyProps) {
   const [organization, setOrganization] = useState<Organization>(ORGANIZATIONS[0]);
   const [attendance, setAttendance] = useState<AttendanceMode>('In-Room');
   const [error, setError] = useState('');
+  const [joinUrl, setJoinUrl] = useState('/join');
+
+  useEffect(() => {
+    setJoinUrl(`${window.location.origin}/join`);
+  }, []);
 
   const sortedByArrival = [...state.participants].sort((a, b) => a.joinedAt - b.joinedAt);
 
@@ -262,7 +267,7 @@ export function Phase0Lobby({ role, projectorMode = false }: Phase0LobbyProps) {
               Participant Join Link
             </p>
             <p className="font-mono text-sm sm:text-base font-bold text-white break-all">
-              {typeof window !== 'undefined' ? `${window.location.origin}/join` : '/join'}
+              {joinUrl}
             </p>
             <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-cream/80">
               <span>Sworn-In Cabinet</span>
