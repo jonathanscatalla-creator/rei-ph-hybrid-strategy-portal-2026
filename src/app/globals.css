@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #FDF8F0;
+    color: #192B41;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FDF8F0;
+    color: #192B41;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-barlow), 'Barlow', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+.editorial-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(25, 43, 65, 0.04);
+}
+
+.newspaper-rule {
+  border-top: 3px double #192B41;
+  border-bottom: 1px solid #192B41;
+}
+
+/* Clean Print / Save-as-PDF styles for Phase 6 Executive Handoff */
+@media print {
+  @page {
+    margin: 14mm;
+    size: A4 portrait;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #192B41 !important;
+    font-size: 11pt !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .editorial-card {
+    box-shadow: none !important;
+    border-color: #CBD5E1 !important;
+  }
+}
