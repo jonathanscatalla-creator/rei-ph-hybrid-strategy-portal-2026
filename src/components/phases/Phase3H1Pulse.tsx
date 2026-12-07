@@ -59,14 +59,14 @@ export function Phase3H1Pulse({ role, projectorMode = false }: Phase3H1PulseProp
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
       {/* Session Aim Banner */}
-      <div className="editorial-card bg-navy text-cream p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="editorial-card border-l-4 border-l-eco-teal p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-innovation-green mb-1">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-eco-teal mb-1">
             Phase 3 · Context &amp; H1 Baseline Pulse Check (10 Min)
           </p>
-          <p className="font-display font-bold text-lg sm:text-xl leading-snug">
+          <p className="font-display font-extrabold text-lg sm:text-xl text-navy leading-snug">
             Today: Envision REI PH&apos;s 2030 ambition and impact (stay out of the tactical).{' '}
-            <span className="text-[#F1F5F9] font-normal">
+            <span className="text-[#334155] font-semibold">
               January 26–27, 2027: Map how to get from H1 to H3.
             </span>
           </p>
@@ -75,7 +75,7 @@ export function Phase3H1Pulse({ role, projectorMode = false }: Phase3H1PulseProp
         <button
           type="button"
           onClick={() => setDrawerOpen((prev) => !prev)}
-          className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/20 text-sm font-semibold text-white transition-colors"
+          className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-navy hover:bg-navy/90 text-sm font-bold text-white transition-colors"
         >
           <BookOpen className="w-4 h-4 text-innovation-green" />
           H1 2026 Pre-Read

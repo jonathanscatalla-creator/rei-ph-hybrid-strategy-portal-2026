@@ -80,16 +80,16 @@ export function Phase6Synthesis({ role, projectorMode = false }: Phase6Synthesis
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
       {/* Executive Header & Export Suite */}
-      <div className="editorial-card bg-navy text-cream p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div className="editorial-card border-l-4 border-l-eco-teal p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div>
-          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-innovation-green mb-1.5">
+          <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-eco-teal mb-1.5">
             <Sparkles className="w-3.5 h-3.5" />
             Phase 6 · Synthesis &amp; January 26–27, 2027 Retreat Handoff
           </p>
-          <h1 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">
+          <h1 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-navy">
             REI Philippines 2030 Executive Brief
           </h1>
-          <p className="text-sm text-[#F1F5F9] mt-1">
+          <p className="text-sm text-[#334155] mt-1">
             Auto-compiled live from today&apos;s Steering Committee session ({state.participants.length}{' '}
             participants · {state.pairs.length} 2030 headlines · {state.collabLinks.length}{' '}
             collaboration links).
@@ -101,15 +101,15 @@ export function Phase6Synthesis({ role, projectorMode = false }: Phase6Synthesis
             <button
               type="button"
               onClick={handleExportMarkdown}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-innovation-green text-navy font-display font-bold text-sm hover:brightness-95 transition-all"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-navy text-white font-display font-bold text-sm hover:bg-navy/90 transition-colors"
             >
-              <FileText className="w-4 h-4" />
+              <FileText className="w-4 h-4 text-innovation-green" />
               Export Markdown Brief (.md)
             </button>
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white font-display font-bold text-sm hover:bg-white/15 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-cream border border-[#CBD5E1] text-navy font-display font-bold text-sm hover:bg-[#F1F5F9] transition-colors"
             >
               <FileJson className="w-4 h-4" />
               Export JSON

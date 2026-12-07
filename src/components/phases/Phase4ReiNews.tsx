@@ -237,12 +237,12 @@ export function Phase4ReiNews({ role, projectorMode = false }: Phase4ReiNewsProp
     return (
       <div className="max-w-4xl mx-auto px-4 py-5 sm:py-8 space-y-5">
         {/* Partner & Room Assignment Banner */}
-        <div className="editorial-card bg-navy text-cream p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="editorial-card border-l-4 border-l-eco-teal p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-innovation-green">
+            <p className="text-xs font-extrabold uppercase tracking-widest text-eco-teal">
               Breakout Room {myPair.roomNumber} · {myPair.attendance} Desk
             </p>
-            <h1 className="font-display font-extrabold text-xl sm:text-2xl">
+            <h1 className="font-display font-extrabold text-xl sm:text-2xl text-navy">
               Your REI NEWS! 2030 Editorial Team
             </h1>
           </div>

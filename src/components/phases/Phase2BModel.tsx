@@ -53,29 +53,29 @@ export function Phase2BModel({ role, projectorMode = false }: Phase2BModelProps)
       )}
 
       {/* Header */}
-      <div className="editorial-card bg-navy text-cream p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="editorial-card border-l-4 border-l-eco-teal p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-innovation-green mb-1.5">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-eco-teal mb-1.5">
             THE FRAMEWORK BEHIND YOUR MOVES
           </p>
-          <h1 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight mb-2">
+          <h1 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-navy mb-2">
             The Three Horizons Model
           </h1>
-          <p className="text-sm sm:text-base text-[#F1F5F9] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
             Every healthy Steering Committee needs all three voices working in tension.
           </p>
         </div>
 
         {/* Facilitator "Sync Card Focus to Participants" Toggle (OFF by default) */}
         {role === 'facilitator' && !projectorMode && (
-          <div className="shrink-0 bg-white/10 border border-white/15 rounded-xl p-3.5 flex items-center gap-3">
+          <div className="shrink-0 bg-cream border border-[#CBD5E1] rounded-xl p-3.5 flex items-center gap-3">
             <button
               type="button"
               role="switch"
               aria-checked={state.syncHorizonFocus}
               onClick={toggleSyncHorizonFocus}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
-                state.syncHorizonFocus ? 'bg-innovation-green' : 'bg-white/25'
+                state.syncHorizonFocus ? 'bg-eco-teal' : 'bg-[#94A3B8]'
               }`}
             >
               <span
@@ -85,8 +85,8 @@ export function Phase2BModel({ role, projectorMode = false }: Phase2BModelProps)
               />
             </button>
             <div className="leading-tight">
-              <p className="text-xs font-bold text-white">Sync Card Focus to Participants</p>
-              <p className="text-[11px] text-[#E2E8F0]">
+              <p className="text-xs font-bold text-navy">Sync Card Focus to Participants</p>
+              <p className="text-[11px] text-[#475569]">
                 {state.syncHorizonFocus
                   ? 'ON — Your clicked card opens for everyone'
                   : 'OFF — Participants explore cards freely'}
@@ -96,7 +96,7 @@ export function Phase2BModel({ role, projectorMode = false }: Phase2BModelProps)
         )}
 
         {role === 'participant' && isSyncedToParticipants && (
-          <div className="shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-xs font-semibold text-innovation-green">
+          <div className="shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#EEF8F9] border border-eco-teal/30 text-xs font-bold text-eco-teal">
             <Radio className="w-3.5 h-3.5 animate-pulse" />
             Facilitator is spotlighting {activeHorizon ?? 'all horizons'}
           </div>

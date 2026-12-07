@@ -25,16 +25,18 @@
   }
 }
 
-.editorial-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 0.75rem;
-  box-shadow: 0 1px 2px rgba(25, 43, 65, 0.04);
-}
+@layer components {
+  .editorial-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 2px rgba(25, 43, 65, 0.04);
+  }
 
-.newspaper-rule {
-  border-top: 3px double #192B41;
-  border-bottom: 1px solid #192B41;
+  .newspaper-rule {
+    border-top: 3px double #192B41;
+    border-bottom: 1px solid #192B41;
+  }
 }
 
 /* Clean Print / Save-as-PDF styles for Phase 6 Executive Handoff */

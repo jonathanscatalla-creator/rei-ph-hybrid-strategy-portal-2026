@@ -66,13 +66,13 @@ export function Phase5RolePuzzle({ role, projectorMode = false }: Phase5RolePuzz
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
       {/* Header Prompt */}
-      <div className="editorial-card bg-navy text-cream p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="editorial-card border-l-4 border-l-eco-teal p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="max-w-3xl">
-          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-innovation-green mb-1">
+          <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-eco-teal mb-1">
             <Puzzle className="w-3.5 h-3.5" />
             Phase 5 · The 7-Org 2030 Role Puzzle (30 Min)
           </p>
-          <h1 className="font-display font-extrabold text-xl sm:text-3xl leading-snug">
+          <h1 className="font-display font-extrabold text-xl sm:text-3xl text-navy leading-snug">
             Not what your org currently has capacity to do—what do you HOPE your org&apos;s role in
             REI PH will be in 2030?
           </h1>
@@ -84,15 +84,15 @@ export function Phase5RolePuzzle({ role, projectorMode = false }: Phase5RolePuzz
               <button
                 type="button"
                 onClick={toggleCollabLinksUnlocked}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-xs font-semibold text-white hover:bg-white/15"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cream border border-[#CBD5E1] text-xs font-bold text-navy hover:bg-[#F1F5F9]"
               >
                 {state.collabLinksUnlocked ? (
                   <>
-                    <Unlock className="w-3.5 h-3.5 text-innovation-green" /> Links Open to All
+                    <Unlock className="w-3.5 h-3.5 text-eco-teal" /> Links Open to All
                   </>
                 ) : (
                   <>
-                    <Lock className="w-3.5 h-3.5 text-amber-300" /> Facilitator-Only Links
+                    <Lock className="w-3.5 h-3.5 text-hillside-ochre" /> Facilitator-Only Links
                   </>
                 )}
               </button>
