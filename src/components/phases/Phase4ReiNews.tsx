@@ -84,7 +84,7 @@ export function Phase4ReiNews({ role, projectorMode = false }: Phase4ReiNewsProp
             draggable ? 'cursor-grab active:cursor-grabbing hover:border-navy/40' : ''
           }`}
         >
-          {draggable && <GripVertical className="w-3 h-3 text-muted-slate/60" />}
+          {draggable && <GripVertical className="w-3 h-3 text-[#475569]" />}
           <span className="font-bold text-navy">{member.nickname}</span>
           <span className="text-muted-slate hidden sm:inline">({member.organization})</span>
           <span
@@ -271,7 +271,7 @@ export function Phase4ReiNews({ role, projectorMode = false }: Phase4ReiNewsProp
               value={myPair.headline}
               onChange={(e) => updatePair(myPair.id, { headline: e.target.value })}
               placeholder="Write your bold 2030 front-page headline..."
-              className="w-full rounded-lg border border-hairline bg-white px-4 py-3 font-display font-extrabold text-lg sm:text-2xl text-navy placeholder:text-muted-slate/50 focus:outline-none focus:ring-2 focus:ring-global-blue/30"
+              className="w-full rounded-lg border border-hairline bg-white px-4 py-3 font-display font-extrabold text-lg sm:text-2xl text-navy placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-global-blue/30"
             />
           </div>
 
@@ -396,7 +396,7 @@ export function Phase4ReiNews({ role, projectorMode = false }: Phase4ReiNewsProp
 
       {state.pairs.length === 0 ? (
         <div className="editorial-card p-12 text-center space-y-3">
-          <Users className="w-10 h-10 text-muted-slate/60 mx-auto" />
+          <Users className="w-10 h-10 text-[#475569] mx-auto" />
           <h2 className="font-display font-bold text-xl text-navy">No Editorial Pairs Yet</h2>
           <p className="text-sm text-muted-slate max-w-md mx-auto">
             Click <strong>Auto-Generate Balanced Pairs</strong> above to match logged-in
@@ -458,7 +458,7 @@ export function Phase4ReiNews({ role, projectorMode = false }: Phase4ReiNewsProp
                 </p>
                 <h3 className="font-display font-extrabold text-lg text-navy leading-snug">
                   {pair.headline || (
-                    <span className="text-muted-slate/60 font-normal italic">
+                    <span className="text-[#475569] font-normal italic">
                       Drafting 2030 headline...
                     </span>
                   )}

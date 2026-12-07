@@ -61,7 +61,7 @@ export function Phase2BModel({ role, projectorMode = false }: Phase2BModelProps)
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight mb-2">
             The Three Horizons Model
           </h1>
-          <p className="text-sm sm:text-base text-cream/85 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#F1F5F9] leading-relaxed">
             Every healthy Steering Committee needs all three voices working in tension.
           </p>
         </div>
@@ -86,7 +86,7 @@ export function Phase2BModel({ role, projectorMode = false }: Phase2BModelProps)
             </button>
             <div className="leading-tight">
               <p className="text-xs font-bold text-white">Sync Card Focus to Participants</p>
-              <p className="text-[11px] text-cream/70">
+              <p className="text-[11px] text-[#E2E8F0]">
                 {state.syncHorizonFocus
                   ? 'ON — Your clicked card opens for everyone'
                   : 'OFF — Participants explore cards freely'}

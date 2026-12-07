@@ -116,14 +116,14 @@ export function Phase0Lobby({ role, projectorMode = false }: Phase0LobbyProps) {
         <div className="editorial-card overflow-hidden">
           <div className="bg-navy text-cream px-6 py-7 sm:px-8 sm:py-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <p className="text-xs font-semibold uppercase tracking-widest text-cream/70">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#E2E8F0]">
                 REI Philippines · December 9, 2026
               </p>
               <span
                 className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
                   isSessionFull
                     ? 'bg-red-500/20 text-red-200 border border-red-400/40'
-                    : 'bg-white/10 text-cream/90 border border-white/15'
+                    : 'bg-white/10 text-white border border-white/15'
                 }`}
               >
                 {sortedByArrival.length} / {maxParticipants} Seats Filled
@@ -132,7 +132,7 @@ export function Phase0Lobby({ role, projectorMode = false }: Phase0LobbyProps) {
             <h1 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight mb-3">
               Congratulations, Secretary!
             </h1>
-            <p className="text-sm sm:text-base text-cream/85 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#F1F5F9] leading-relaxed">
               Malacañang just called. Against your better judgment, you said yes—you are now the
               Secretary of the Department of Energy. Survive your term in five moves.
             </p>
@@ -170,7 +170,7 @@ export function Phase0Lobby({ role, projectorMode = false }: Phase0LobbyProps) {
                   value={nickname}
                   onChange={(e) => setNickname(e.target.value)}
                   placeholder="e.g., Marga, Carlo, Liza..."
-                  className="w-full rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-base text-navy placeholder:text-muted-slate/60 focus:outline-none focus:ring-2 focus:ring-global-blue/30 focus:border-global-blue"
+                  className="w-full rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-base text-navy placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-global-blue/30 focus:border-global-blue"
                 />
                 {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
               </div>
@@ -250,26 +250,26 @@ export function Phase0Lobby({ role, projectorMode = false }: Phase0LobbyProps) {
       <div className="editorial-card overflow-hidden">
         <div className="bg-navy text-cream px-6 py-8 sm:px-10 sm:py-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-cream/70 mb-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#E2E8F0] mb-2">
               REI Philippines Steering Committee · Hybrid Strategy Workshop
             </p>
             <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight mb-3">
               Congratulations, Secretary!
             </h1>
-            <p className="text-base sm:text-lg text-cream/85 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#F1F5F9] leading-relaxed">
               Malacañang just called. Against your better judgment, you said yes—you are now the
               Secretary of the Department of Energy. Survive your term in five moves.
             </p>
           </div>
 
           <div className="bg-white/10 border border-white/15 rounded-xl p-5 shrink-0 min-w-[240px]">
-            <p className="text-xs font-semibold uppercase tracking-wider text-cream/70 mb-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#E2E8F0] mb-1">
               Participant Join Link
             </p>
             <p className="font-mono text-sm sm:text-base font-bold text-white break-all">
               {joinUrl}
             </p>
-            <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-cream/80">
+            <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-[#F1F5F9]">
               <span>Sworn-In Cabinet</span>
               <span
                 className={`font-display font-bold text-xl ${

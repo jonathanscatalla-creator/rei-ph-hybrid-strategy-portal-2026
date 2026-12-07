@@ -89,7 +89,7 @@ export function Phase6Synthesis({ role, projectorMode = false }: Phase6Synthesis
           <h1 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">
             REI Philippines 2030 Executive Brief
           </h1>
-          <p className="text-sm text-cream/80 mt-1">
+          <p className="text-sm text-[#F1F5F9] mt-1">
             Auto-compiled live from today&apos;s Steering Committee session ({state.participants.length}{' '}
             participants · {state.pairs.length} 2030 headlines · {state.collabLinks.length}{' '}
             collaboration links).

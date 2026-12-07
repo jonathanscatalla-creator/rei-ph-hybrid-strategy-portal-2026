@@ -59,7 +59,7 @@ export default function FacilitatorPage() {
               <ShieldCheck className="w-5 h-5 text-innovation-green" />
             </div>
             <h1 className="font-display font-extrabold text-2xl">Facilitator Console</h1>
-            <p className="text-xs text-cream/80 mt-1">
+            <p className="text-xs text-[#F1F5F9] mt-1">
               REI Philippines Hybrid Strategy Workshop · Master Stage &amp; Controls
             </p>
           </div>

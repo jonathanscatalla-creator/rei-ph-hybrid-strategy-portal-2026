@@ -66,7 +66,7 @@ export function Phase3H1Pulse({ role, projectorMode = false }: Phase3H1PulseProp
           </p>
           <p className="font-display font-bold text-lg sm:text-xl leading-snug">
             Today: Envision REI PH&apos;s 2030 ambition and impact (stay out of the tactical).{' '}
-            <span className="text-cream/80 font-normal">
+            <span className="text-[#F1F5F9] font-normal">
               January 26–27, 2027: Map how to get from H1 to H3.
             </span>
           </p>
@@ -305,7 +305,7 @@ export function Phase3H1Pulse({ role, projectorMode = false }: Phase3H1PulseProp
                               className={`p-1 rounded transition-colors ${
                                 card.starred
                                   ? 'text-hillside-ochre'
-                                  : 'text-muted-slate/50 hover:text-hillside-ochre'
+                                  : 'text-[#475569] hover:text-hillside-ochre'
                               }`}
                               title={card.starred ? 'Unstar reflection' : 'Star highlight'}
                             >

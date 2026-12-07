@@ -51,7 +51,7 @@ export function Phase2Reveal({ role, projectorMode = false }: Phase2RevealProps)
             <h1 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight mb-2">
               You just mapped your natural Three Horizons Voices.
             </h1>
-            <p className="text-sm sm:text-base text-cream/85 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#F1F5F9] leading-relaxed">
               Every decision you made as DOE Secretary reflected how you naturally balance{' '}
               <strong>Stability (H1)</strong>, <strong>Transition (H2)</strong>, and{' '}
               <strong>Transformation (H3)</strong>. Every voice is vital—a healthy coalition needs
