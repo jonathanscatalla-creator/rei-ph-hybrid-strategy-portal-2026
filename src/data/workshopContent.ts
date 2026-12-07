@@ -406,6 +406,126 @@ export const HORIZON_EXPLAINER_CARDS: HorizonExplainerCard[] = [
   },
 ];
 
+export type VoicePairingKey =
+  | 'H1-H2'
+  | 'H1-H3'
+  | 'H2-H1'
+  | 'H2-H3'
+  | 'H3-H1'
+  | 'H3-H2';
+
+export interface VoicePairingWriteup {
+  key: VoicePairingKey;
+  primary: HorizonKey;
+  secondary: HorizonKey;
+  leastUsed: HorizonKey;
+  archetype: string;
+  headline: string;
+  whatItMeans: string;
+  reiPhSuperpower: string;
+  stretchVoiceNote: string;
+  reflectionPrompt: string;
+}
+
+export const VOICE_PAIRING_WRITEUPS: Record<VoicePairingKey, VoicePairingWriteup> = {
+  'H1-H2': {
+    key: 'H1-H2',
+    primary: 'H1',
+    secondary: 'H2',
+    leastUsed: 'H3',
+    archetype: 'The Grounded Bridge-Builder',
+    headline: 'Stability first, Transition second',
+    whatItMeans:
+      'You lead by protecting what keeps the system credible, reliable, and fair for everyday households—then look for practical, workable reforms to modernize it without breaking trust. You naturally ask: "Will this actually hold up on Monday morning, and how do we get regulators and utilities on board?"',
+    reiPhSuperpower:
+      'You keep REI PH anchored in institutional reality—turning ambitious coalition goals into credible policy language that DOE, ERC, utilities, and investors take seriously.',
+    stretchVoiceNote:
+      'Because Transformation (H3) is your least-used voice, you may feel cautious when conversations leap straight to bold 2030 paradigm shifts. Today, lean into H3 teammates to test what becomes possible if we don’t treat today’s rules as permanent.',
+    reflectionPrompt:
+      'Which elements of today’s energy system are truly worth protecting into 2030—and which ones are holding back a just transition?',
+  },
+  'H1-H3': {
+    key: 'H1-H3',
+    primary: 'H1',
+    secondary: 'H3',
+    leastUsed: 'H2',
+    archetype: 'The Visionary Steward',
+    headline: 'Stability first, Transformation second',
+    whatItMeans:
+      'You hold a rare creative tension: you care deeply about keeping the lights on and safeguarding communities from immediate harm today, while simultaneously carrying a bold, uncompromising vision of a transformed 2030 energy system. You see both what must not break right now and why business-as-usual cannot last.',
+    reiPhSuperpower:
+      'You unite operational credibility with moral ambition—showing partners that a socially just, ecologically safe 2030 grid is not idealistic fluff, but the only durable path to real energy security.',
+    stretchVoiceNote:
+      'Because Transition (H2) is your least-used voice, you may feel frustrated by messy incremental compromises in the middle. Partner closely with H2 voices to translate your sharp H1 realism and H3 North Star into bankable pilots and interagency bridges.',
+    reflectionPrompt:
+      'How can your organization’s credibility on today’s grid realities open the door for REI PH’s boldest 2030 transformation?',
+  },
+  'H2-H1': {
+    key: 'H2-H1',
+    primary: 'H2',
+    secondary: 'H1',
+    leastUsed: 'H3',
+    archetype: 'The Pragmatic Modernizer',
+    headline: 'Transition first, Stability second',
+    whatItMeans:
+      'Your instinct is to spot bottlenecks—stalled permits, misaligned agencies, missing data tools—and build practical bridges that make clean energy work reliably right now. You pair entrepreneurial problem-solving with a strong respect for grid stability and consumer protection.',
+    reiPhSuperpower:
+      'You are the coalition’s master problem-solver—translating complex grid, market, and governance frictions into concrete reforms like interagency mapping, storage rules, and workable safeguards.',
+    stretchVoiceNote:
+      'Because Transformation (H3) is your least-used voice, watch out for H2 innovations getting captured by business-as-usual. Pair with H3 voices today to make sure the bridges you build actually lead to a regenerative 2030 system.',
+    reflectionPrompt:
+      'Which 2026–2027 transition bridge would unlock the biggest leap toward REI PH’s 2030 ambition rather than just patching the status quo?',
+  },
+  'H2-H3': {
+    key: 'H2-H3',
+    primary: 'H2',
+    secondary: 'H3',
+    leastUsed: 'H1',
+    archetype: 'The Catalytic Architect',
+    headline: 'Transition first, Transformation second',
+    whatItMeans:
+      'You energize change by designing next-generation prototypes, coalitions, and market rules explicitly aimed at shifting the underlying paradigm. You don’t just want incremental tweaks—you build stepping stones that make a regenerative, community-centered 2030 energy future inevitable.',
+    reiPhSuperpower:
+      'You connect visionary 2030 ideas to actionable coalition experiments—like RE Compass, community co-ownership pilots, and responsible siting standards that prove the future works today.',
+    stretchVoiceNote:
+      'Because Stability (H1) is your least-used voice, you may move faster than risk-averse institutions or utilities can absorb. Partner with H1 voices to stress-test reliability, legal durability, and public trust.',
+    reflectionPrompt:
+      'What breakthrough prototype or coalition standard in 2030 would prove that socially just, ecologically safe energy is the new normal?',
+  },
+  'H3-H1': {
+    key: 'H3-H1',
+    primary: 'H3',
+    secondary: 'H1',
+    leastUsed: 'H2',
+    archetype: 'The Anchored Pioneer',
+    headline: 'Transformation first, Stability second',
+    whatItMeans:
+      'You lead with a clear, courageous 2030 North Star—challenging inherited "megawatts at any cost" assumptions—while staying fiercely grounded in protecting people, rights, and essential services from disruption along the way. You refuse to trade away either justice or reliability.',
+    reiPhSuperpower:
+      'You keep REI PH courageous and principled—ensuring our 2030 strategy aims for true systemic transformation while honoring frontline communities’ immediate needs for affordable, dependable power.',
+    stretchVoiceNote:
+      'Because Transition (H2) is your least-used voice, the tactical middle ground of regulatory mechanics and phased pilots can feel slow. Lean on H2 allies to engineer the step-by-step pathways between today and your 2030 vision.',
+    reflectionPrompt:
+      'What sacred cow in Philippine energy planning must REI PH help retire by 2030—and what community safeguard must stay non-negotiable?',
+  },
+  'H3-H2': {
+    key: 'H3-H2',
+    primary: 'H3',
+    secondary: 'H2',
+    leastUsed: 'H1',
+    archetype: 'The Systems Pathfinder',
+    headline: 'Transformation first, Transition second',
+    whatItMeans:
+      'You naturally scan the horizon for early seeds of a regenerative, democratic energy future—and immediately look for innovative collaborations and policy levers to accelerate them. You inspire others to imagine beyond inherited constraints and build toward 2030 boldly.',
+    reiPhSuperpower:
+      'You stretch the entire Steering Committee’s imagination—preventing REI PH from settling for small fixes and helping the coalition name a truly transformative 2030 ambition.',
+    stretchVoiceNote:
+      'Because Stability (H1) is your least-used voice, operational constraints, reserve margins, and investor jitters can feel like unnecessary brakes. Invite H1 teammates to help fortify your boldest ideas so they endure.',
+    reflectionPrompt:
+      'If REI PH succeeds beyond expectations by 2030, what new story about energy, communities, and nature will the Philippines be telling?',
+  },
+};
+
 export function createInitialPuzzleTiles(): Record<PuzzleOrg, PuzzleTile> {
   const tiles = {} as Record<PuzzleOrg, PuzzleTile>;
   for (const org of PUZZLE_ORGS) {
