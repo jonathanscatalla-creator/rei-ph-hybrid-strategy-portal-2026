@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Award, MapPin, Sparkles, Wifi } from 'lucide-react';
 import { HORIZON_META } from '@/data/workshopContent';
 import { useWorkshop } from '@/context/WorkshopContext';
@@ -19,6 +19,7 @@ const HORIZONS: HorizonKey[] = ['H1', 'H2', 'H3'];
 
 export function Phase2Reveal({ role, projectorMode = false }: Phase2RevealProps) {
   const { state, currentParticipant } = useWorkshop();
+  const [selectedHorizon, setSelectedHorizon] = useState<HorizonKey | null>(null);
 
   const entries = state.participants.map((participant) => ({
     participant,
@@ -33,6 +34,10 @@ export function Phase2Reveal({ role, projectorMode = false }: Phase2RevealProps)
   });
   const totalScored = primaryCounts.H1 + primaryCounts.H2 + primaryCounts.H3;
 
+  const handleToggleHorizon = (h: HorizonKey) => {
+    setSelectedHorizon((prev) => (prev === h ? null : h));
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
       {/* Pinned Personalized Results Card at Top of Phase 2 for Participants */}
@@ -40,117 +45,84 @@ export function Phase2Reveal({ role, projectorMode = false }: Phase2RevealProps)
         <PersonalVoiceProfileCard participant={currentParticipant} />
       )}
 
-      {/* Reveal Banner */}
-      <div className="editorial-card overflow-hidden">
-        <div className="bg-navy text-cream px-6 py-6 sm:px-8 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-innovation-green mb-2">
-              <Sparkles className="w-3.5 h-3.5" />
-              The Reveal · Three Horizons Framework
-            </p>
-            <h1 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight mb-2">
-              You just mapped your natural Three Horizons Voices.
-            </h1>
-            <p className="text-sm sm:text-base text-[#F1F5F9] leading-relaxed">
-              Every decision you made as DOE Secretary reflected how you naturally balance{' '}
-              <strong>Stability (H1)</strong>, <strong>Transition (H2)</strong>, and{' '}
-              <strong>Transformation (H3)</strong>. Every voice is vital—a healthy coalition needs
-              all three in creative tension.
-            </p>
-          </div>
-        </div>
-
-        <div className="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-7">
-            <ThreeHorizonsDiagram />
-          </div>
-          <div className="lg:col-span-5 space-y-3">
-            {HORIZONS.map((h) => {
-              const meta = HORIZON_META[h];
-              return (
-                <div
-                  key={h}
-                  className={`rounded-lg border p-3.5 ${meta.bgClass} ${meta.borderClass}`}
-                >
-                  <div className="flex items-center gap-2 mb-0.5">
-                    <span
-                      className="text-xs font-extrabold px-2 py-0.5 rounded text-white"
-                      style={{ backgroundColor: meta.color }}
-                    >
-                      {meta.code}
-                    </span>
-                    <h3 className={`font-display font-bold text-base ${meta.textClass}`}>
-                      {meta.name}
-                    </h3>
-                  </div>
-                  <p className="text-xs font-semibold text-navy mb-1">{meta.tagline}</p>
-                  <p className="text-xs text-muted-slate leading-relaxed">{meta.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+      {/* Reveal Header Banner — Dark Deep Navy Title on Crisp White Card */}
+      <div className="editorial-card border-l-4 border-l-eco-teal p-5 sm:p-6">
+        <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-eco-teal mb-1.5">
+          <Sparkles className="w-3.5 h-3.5" />
+          The Reveal · Cabinet Scoreboard &amp; Three Horizons Voices
+        </p>
+        <h1 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-navy mb-1.5">
+          You just mapped your natural Three Horizons Voices.
+        </h1>
+        <p className="text-sm sm:text-base text-[#334155] leading-relaxed max-w-4xl">
+          Every decision you made as DOE Secretary reflected how you naturally balance{' '}
+          <strong className="text-navy">Stability (H1)</strong>,{' '}
+          <strong className="text-navy">Transition (H2)</strong>, and{' '}
+          <strong className="text-navy">Transformation (H3)</strong>. Every voice is vital—a healthy
+          coalition needs all three in creative tension.
+        </p>
       </div>
 
       {/* Facilitator Last-In, First-On-Mic Spotlight */}
       {role === 'facilitator' && !projectorMode && <SpeakerQueueWidget compact />}
 
-      {/* Room Profile Chart + Live Cabinet Scoreboard */}
+      {/* Main Split Stage: Scoreboard on the LEFT · Interactive 3 Horizons Graphic on the RIGHT */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Aggregate Room Profile Chart */}
-        <div className="lg:col-span-4 editorial-card p-5 sm:p-6 space-y-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-muted-slate">
-              SteerComm Room Profile
-            </p>
-            <h2 className="font-display font-bold text-xl text-navy">
-              Primary Voice Distribution
-            </h2>
+        {/* LEFT COLUMN: Live Cabinet Scoreboard + Room Profile Distribution */}
+        <div className="lg:col-span-7 space-y-4">
+          {/* Compact Room Voice Distribution Bar */}
+          <div className="editorial-card p-4 sm:p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display font-bold text-lg text-navy flex items-center gap-2">
+                <Award className="w-5 h-5 text-eco-teal" />
+                Live Cabinet Scoreboard ({entries.length})
+              </h2>
+              <span className="text-xs font-semibold text-[#475569]">
+                {totalScored} scored · Move 3 breaks ties
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {HORIZONS.map((h) => {
+                const meta = HORIZON_META[h];
+                const count = primaryCounts[h];
+                const pct = totalScored > 0 ? Math.round((count / totalScored) * 100) : 0;
+                const active = selectedHorizon === h;
+                return (
+                  <button
+                    key={h}
+                    type="button"
+                    onClick={() => handleToggleHorizon(h)}
+                    className={`text-left rounded-lg border p-3 space-y-1.5 transition-all ${
+                      active
+                        ? `${meta.bgClass} ring-2`
+                        : 'bg-cream/50 border-hairline hover:border-navy/40'
+                    }`}
+                    style={active ? { borderColor: meta.color } : undefined}
+                  >
+                    <div className="flex items-center justify-between text-xs font-bold text-navy">
+                      <span>
+                        {h} · {meta.name.replace('Voice of ', '')}
+                      </span>
+                      <span className="font-mono">
+                        {count} ({pct}%)
+                      </span>
+                    </div>
+                    <div className="w-full h-2 rounded-full bg-white border border-hairline overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-500"
+                        style={{ width: `${pct}%`, backgroundColor: meta.color }}
+                      />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="space-y-4 pt-1">
-            {HORIZONS.map((h) => {
-              const meta = HORIZON_META[h];
-              const count = primaryCounts[h];
-              const pct = totalScored > 0 ? Math.round((count / totalScored) * 100) : 0;
-              return (
-                <div key={h} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="font-semibold text-navy">
-                      {h} · {meta.name}
-                    </span>
-                    <span className="font-mono font-bold text-navy">
-                      {count} <span className="text-xs text-muted-slate font-normal">({pct}%)</span>
-                    </span>
-                  </div>
-                  <div className="w-full h-3 rounded-full bg-cream border border-hairline overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-500"
-                      style={{ width: `${pct}%`, backgroundColor: meta.color }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="pt-3 border-t border-hairline text-xs text-muted-slate leading-relaxed">
-            Scores are computed out of 15 points per participant (2 pts for 1st, 1 pt for 2nd).
-            Ties break automatically via Move 3 (The Senate Hearing).
-          </div>
-        </div>
-
-        {/* Participant Cards Grid */}
-        <div className="lg:col-span-8 space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display font-bold text-xl text-navy flex items-center gap-2">
-              <Award className="w-5 h-5 text-eco-teal" />
-              Live Cabinet Scoreboard ({entries.length})
-            </h2>
-          </div>
-
+          {/* Participant Scoreboard Cards */}
           {entries.length === 0 ? (
-            <div className="editorial-card p-10 text-center text-sm text-muted-slate">
+            <div className="editorial-card p-10 text-center text-sm text-[#475569]">
               No participants have completed moves yet.
             </div>
           ) : (
@@ -158,15 +130,24 @@ export function Phase2Reveal({ role, projectorMode = false }: Phase2RevealProps)
               {entries.map(({ participant, profile }) => {
                 const primaryMeta = HORIZON_META[profile.primary];
                 const secondaryMeta = HORIZON_META[profile.secondary];
+                const isDimmed =
+                  selectedHorizon !== null &&
+                  profile.completedMoves > 0 &&
+                  profile.primary !== selectedHorizon;
 
                 return (
-                  <div key={participant.id} className="editorial-card p-4 space-y-3">
+                  <div
+                    key={participant.id}
+                    className={`editorial-card p-4 space-y-3 transition-opacity ${
+                      isDimmed ? 'opacity-45' : 'opacity-100'
+                    }`}
+                  >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <h3 className="font-display font-bold text-lg text-navy truncate">
                           {participant.nickname}
                         </h3>
-                        <p className="text-xs text-muted-slate truncate">
+                        <p className="text-xs text-[#475569] truncate">
                           {participant.organization}
                         </p>
                       </div>
@@ -187,7 +168,7 @@ export function Phase2Reveal({ role, projectorMode = false }: Phase2RevealProps)
                     </div>
 
                     {profile.completedMoves === 0 ? (
-                      <p className="text-xs text-muted-slate italic">No moves submitted yet.</p>
+                      <p className="text-xs text-[#475569] italic">No moves submitted yet.</p>
                     ) : (
                       <>
                         <div className="flex flex-wrap items-center gap-1.5">
@@ -212,7 +193,7 @@ export function Phase2Reveal({ role, projectorMode = false }: Phase2RevealProps)
                             const barPct = Math.round((val / 10) * 100);
                             return (
                               <div key={h} className="flex items-center gap-2 text-xs">
-                                <span className="w-6 font-mono font-bold text-muted-slate">
+                                <span className="w-6 font-mono font-bold text-[#334155]">
                                   {h}
                                 </span>
                                 <div className="flex-1 h-2 rounded-full bg-cream overflow-hidden border border-hairline/70">
@@ -238,6 +219,68 @@ export function Phase2Reveal({ role, projectorMode = false }: Phase2RevealProps)
               })}
             </div>
           )}
+        </div>
+
+        {/* RIGHT COLUMN: Interactive Three Horizons Graphic & Clickable Voice Legend */}
+        <div className="lg:col-span-5 lg:sticky lg:top-20 editorial-card p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-wider text-eco-teal">
+                Interactive Three Horizons Map
+              </p>
+              <h2 className="font-display font-bold text-lg text-navy">
+                Click a curve to highlight voices
+              </h2>
+            </div>
+            {selectedHorizon && (
+              <button
+                type="button"
+                onClick={() => setSelectedHorizon(null)}
+                className="text-xs font-bold text-global-blue hover:underline"
+              >
+                Show All
+              </button>
+            )}
+          </div>
+
+          <ThreeHorizonsDiagram
+            selectedHorizon={selectedHorizon}
+            onSelectHorizon={handleToggleHorizon}
+          />
+
+          <div className="space-y-2.5 pt-1">
+            {HORIZONS.map((h) => {
+              const meta = HORIZON_META[h];
+              const isSelected = selectedHorizon === h;
+              const isDimmed = selectedHorizon !== null && !isSelected;
+
+              return (
+                <button
+                  key={h}
+                  type="button"
+                  onClick={() => handleToggleHorizon(h)}
+                  className={`w-full text-left rounded-lg border p-3.5 transition-all ${meta.bgClass} ${meta.borderClass} ${
+                    isSelected ? 'ring-2 shadow-sm' : isDimmed ? 'opacity-55 hover:opacity-100' : ''
+                  }`}
+                  style={isSelected ? { boxShadow: `0 0 0 1px ${meta.color}` } : undefined}
+                >
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <span
+                      className="text-xs font-extrabold px-2 py-0.5 rounded text-white"
+                      style={{ backgroundColor: meta.color }}
+                    >
+                      {meta.code}
+                    </span>
+                    <h3 className={`font-display font-bold text-sm sm:text-base ${meta.textClass}`}>
+                      {meta.name}
+                    </h3>
+                  </div>
+                  <p className="text-xs font-semibold text-navy mb-0.5">{meta.tagline}</p>
+                  <p className="text-xs text-[#334155] leading-relaxed">{meta.description}</p>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>
