@@ -14,7 +14,6 @@ import {
   MAX_PARTICIPANTS,
   PHASES,
 } from '@/data/workshopContent';
-import { createDemoCabinetState } from '@/lib/demoSeed';
 import {
   createRealtimeBridge,
   getSyncMode,
@@ -96,7 +95,6 @@ interface WorkshopContextValue {
   moveParticipantToPair: (participantId: string, targetPairId: string) => void;
   setBroadcastPair: (pairId: string | null) => void;
   toggleCollabLinksUnlocked: () => void;
-  seedDemoCabinet: () => void;
   resetEntireSession: () => void;
 }
 
@@ -618,10 +616,6 @@ export function WorkshopProvider({ children }: { children: React.ReactNode }) {
     }));
   }, [commit]);
 
-  const seedDemoCabinet = useCallback(() => {
-    commit((prev) => createDemoCabinetState(prev.activePhase));
-  }, [commit]);
-
   const resetEntireSession = useCallback(() => {
     commit(() => createEmptySessionState());
   }, [commit]);
@@ -662,7 +656,6 @@ export function WorkshopProvider({ children }: { children: React.ReactNode }) {
     moveParticipantToPair,
     setBroadcastPair,
     toggleCollabLinksUnlocked,
-    seedDemoCabinet,
     resetEntireSession,
   };
 

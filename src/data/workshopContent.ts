@@ -351,10 +351,7 @@ export const REFLECTION_COLUMNS: {
   },
 ];
 
-export const DEFAULT_H1_SUMMARY = `• June 2026 MEL Workshop Recap: SteerComm validated REI PH's shift from isolated advocacy to coordinated coalition influence across DOE, ERC, LGUs, and financial institutions.
-• 2026 Milestones: Expanded community-centered RE safeguards dialogue, strengthened offshore/marine spatial awareness, and piloted shared evidence briefs across member organizations.
-• Current H1 Tensions: Balancing rapid utility-scale RE deployment targets with ancestral domain, municipal fisheries, and fair community benefit-sharing while managing secretariat bandwidth.
-• Today's Focus (Dec 9, 2026): Step above operational tactics to align on our shared 2030 ambition (H3) and each organization's aspirational 2030 role before the January 26–27, 2027 in-person strategy retreat.`;
+export const DEFAULT_H1_SUMMARY = '';
 
 export const MAX_PARTICIPANTS = 20;
 
@@ -434,7 +431,7 @@ export function createEmptySessionState(): SessionState {
     },
     participants: [],
     h1Summary: DEFAULT_H1_SUMMARY,
-    h1PreReadUrl: 'https://www.forumforthefuture.org/responsible-energy-initiative',
+    h1PreReadUrl: '',
     reflections: [],
     pairs: [],
     broadcastPairId: null,

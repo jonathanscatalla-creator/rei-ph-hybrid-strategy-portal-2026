@@ -16,7 +16,6 @@ import {
   Play,
   Plus,
   RotateCcw,
-  Sparkles,
   Trash2,
   Users,
   Wifi,
@@ -57,7 +56,6 @@ export function SessionControlBar({
     toggleTimer,
     adjustTimer,
     resetTimerForPhase,
-    seedDemoCabinet,
     resetEntireSession,
   } = useWorkshop();
 
@@ -285,16 +283,6 @@ export function SessionControlBar({
                 <Copy className="w-3.5 h-3.5" /> Join Link
               </>
             )}
-          </button>
-
-          <button
-            type="button"
-            onClick={seedDemoCabinet}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold border border-eco-teal/30 bg-[#EEF8F9] text-eco-teal hover:bg-eco-teal hover:text-white transition-colors"
-            title="Seed 8 realistic sample participants across all phases for rehearsal"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            Seed Demo Cabinet (8)
           </button>
 
           <button

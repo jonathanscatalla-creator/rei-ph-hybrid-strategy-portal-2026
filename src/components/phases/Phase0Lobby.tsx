@@ -308,8 +308,7 @@ export function Phase0Lobby({ role, projectorMode = false }: Phase0LobbyProps) {
                 Waiting for Cabinet Secretaries to take the oath...
               </p>
               <p className="text-sm text-muted-slate">
-                Share <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-hairline">/join</code> or click{' '}
-                <strong>Seed Demo Cabinet (8)</strong> in the top bar to rehearse solo.
+                Share <code className="font-mono bg-white px-1.5 py-0.5 rounded border border-hairline">/join</code> with In-Room and Online Steering Committee members to begin.
               </p>
             </div>
           ) : (

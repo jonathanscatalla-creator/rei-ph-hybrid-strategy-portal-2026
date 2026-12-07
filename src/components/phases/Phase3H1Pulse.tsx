@@ -158,7 +158,11 @@ export function Phase3H1Pulse({ role, projectorMode = false }: Phase3H1PulseProp
             </div>
           ) : (
             <div className="whitespace-pre-line text-sm text-navy leading-relaxed bg-white/80 rounded-lg border border-hairline p-4">
-              {state.h1Summary}
+              {state.h1Summary || (
+                <span className="text-muted-slate italic">
+                  No H1 2026 pre-read notes added yet. Facilitators can click &ldquo;Edit Pre-Read&rdquo; to paste the June 2026 MEL workshop recap and external doc link.
+                </span>
+              )}
             </div>
           )}
         </div>
