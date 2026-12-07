@@ -36,7 +36,7 @@ export default function FacilitatorPage() {
         window.sessionStorage.setItem(FACILITATOR_AUTH_KEY, 'true');
       }
     } else {
-      setPinError('Incorrect PIN. Default facilitator PIN is REI2026.');
+      setPinError('Incorrect PIN. Please check with the session host.');
     }
   };
 
@@ -74,15 +74,12 @@ export default function FacilitatorPage() {
                   type="password"
                   value={pinInput}
                   onChange={(e) => setPinInput(e.target.value)}
-                  placeholder="REI2026"
+                  placeholder="Enter access PIN"
                   autoFocus
                   className="w-full rounded-lg border border-hairline bg-white pl-10 pr-3.5 py-2.5 text-base font-mono tracking-wider text-navy focus:outline-none focus:ring-2 focus:ring-global-blue/30"
                 />
               </div>
               {pinError && <p className="mt-1.5 text-xs text-red-600">{pinError}</p>}
-              <p className="mt-2 text-xs text-muted-slate">
-                Default PIN: <code className="font-mono font-bold text-navy">REI2026</code>
-              </p>
             </div>
 
             <button
