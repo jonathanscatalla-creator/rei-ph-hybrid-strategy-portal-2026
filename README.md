@@ -9,12 +9,12 @@ Built with **Next.js (App Router) + TypeScript + Tailwind CSS + Lucide Icons + S
 ## Features & Workshop Sequence
 
 - **Dual-Role Synced Views:**
-  - **Facilitator Console & Projector Stage (`/facilitator` — default PIN: `REI2026`)**: Master Active Phase switcher, live countdown timer (`-1m` / `+1m` / Play / Pause / Reset), 20-seat capacity manager (`In-Room` vs. `Online`), **Projector Clean Mode** toggle, **Last-In, First-On-Mic** speaker queue (alternating Online & In-Room in reverse arrival order with *Mark Spoken* & *30s Grace Pass*), and full export suite.
+  - **Facilitator Console & Projector Stage (`/facilitator` — default PIN: `REI2026`)**: Master Active Phase switcher, live countdown timer (`-1m` / `+1m` / Play / Pause / Reset), 20-seat capacity manager (`In-Room` vs. `Online`), **Projector Clean Mode** toggle, and full export suite.
   - **Participant View (`/` or `/join`)**: Mobile & desktop responsive, automatically synced to the Facilitator's active phase, with `localStorage` identity persistence.
 - **All Workshop Phases:**
   - **Phase 0 (`Lobby & Sign-In`)**: *"Congratulations, Secretary!"* blind sign-in with silent arrival timestamping and 20-seat capacity cap (zero framework spoilers).
-  - **Phase 1 (`Slides 1.1 – 1.5`)**: The 5-Move Blind Check-In with custom editorial SVG illustrations, neutral click-to-rank & drag-swap option cards, Facilitator lock-in gate, and hidden Three Horizons scoring engine (with Move 3 tie-breaker).
-  - **Phase 2 (`The Reveal`)**: Pinned personal **Your Cabinet Voice Profile** card, Three Horizons SVG curve diagram, SteerComm Room Profile distribution chart, Live Cabinet Scoreboard, and Last-In, First-On-Mic spotlight.
+  - **Phase 1 (`Slides 1.1 – 1.5`)**: The 5-Move Blind Check-In with custom editorial SVG illustrations, jumbled choice cards supporting drag-to-stack or unique `1`/`2`/`3` numeric ranking, Facilitator lock-in gate, and hidden Three Horizons scoring engine (with Move 3 tie-breaker).
+  - **Phase 2 (`The Reveal`)**: Pinned personal **Your Cabinet Voice Profile** card, Live Cabinet Scoreboard on the left, and Interactive Three Horizons Graphic on the right.
   - **Phase 2B (`The Three Horizons Model`)**: Interactive clickable SVG curves + 3 expandable Horizon cards with optional Facilitator **Sync Card Focus to Participants** toggle.
   - **Phase 3 (`Context & H1 Baseline Pulse Check`)**: Collapsible/editable H1 2026 Pre-Read drawer + 4-column live reflection wall with anonymous option, starring, and cluster tagging.
   - **Phase 4 (`REI NEWS! 2030`)**: One-click **Auto-Generate Balanced Pairs** (cross-org, complementary Primary Voice, matching In-Room/Online) with drag-and-drop manual override, collaborative newspaper front-page editor with HTML5 Canvas sketchpad, and full-screen **Plenary Broadcast Mode**.

@@ -82,9 +82,6 @@ interface WorkshopContextValue {
   toggleTimer: () => void;
   adjustTimer: (deltaSeconds: number) => void;
   resetTimerForPhase: (phase?: PhaseId) => void;
-  markSpoken: (participantId: string) => void;
-  giveGracePass: (participantId: string) => void;
-  resetSpeakerQueue: () => void;
   removeParticipant: (participantId: string) => void;
   setFocusedHorizon: (horizon: HorizonKey | null) => void;
   toggleSyncHorizonFocus: () => void;
@@ -197,8 +194,6 @@ export function WorkshopProvider({ children }: { children: React.ReactNode }) {
         joinedAt: Date.now(),
         rankings: {},
         lockedMoves: [],
-        spokenStatus: 'queued',
-        graceCount: 0,
       };
 
       if (typeof window !== 'undefined') {
@@ -455,52 +450,6 @@ export function WorkshopProvider({ children }: { children: React.ReactNode }) {
     [commit]
   );
 
-  const markSpoken = useCallback(
-    (participantId: string) => {
-      commit((prev) => ({
-        ...prev,
-        participants: prev.participants.map((p) =>
-          p.id === participantId
-            ? {
-                ...p,
-                spokenStatus: p.spokenStatus === 'spoken' ? 'queued' : 'spoken',
-              }
-            : p
-        ),
-      }));
-    },
-    [commit]
-  );
-
-  const giveGracePass = useCallback(
-    (participantId: string) => {
-      commit((prev) => ({
-        ...prev,
-        participants: prev.participants.map((p) =>
-          p.id === participantId
-            ? {
-                ...p,
-                spokenStatus: 'grace',
-                graceCount: p.graceCount + 1,
-              }
-            : p
-        ),
-      }));
-    },
-    [commit]
-  );
-
-  const resetSpeakerQueue = useCallback(() => {
-    commit((prev) => ({
-      ...prev,
-      participants: prev.participants.map((p) => ({
-        ...p,
-        spokenStatus: 'queued',
-        graceCount: 0,
-      })),
-    }));
-  }, [commit]);
-
   const toggleStarReflection = useCallback(
     (reflectionId: string) => {
       commit((prev) => ({
@@ -643,9 +592,6 @@ export function WorkshopProvider({ children }: { children: React.ReactNode }) {
     toggleTimer,
     adjustTimer,
     resetTimerForPhase,
-    markSpoken,
-    giveGracePass,
-    resetSpeakerQueue,
     removeParticipant,
     setFocusedHorizon,
     toggleSyncHorizonFocus,

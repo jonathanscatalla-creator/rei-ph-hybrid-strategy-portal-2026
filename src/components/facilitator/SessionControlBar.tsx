@@ -10,7 +10,6 @@ import {
   Eye,
   EyeOff,
   MapPin,
-  Mic,
   Minus,
   Pause,
   Play,
@@ -27,8 +26,6 @@ import type { PhaseId } from '@/types/workshop';
 interface SessionControlBarProps {
   projectorMode: boolean;
   onToggleProjectorMode: () => void;
-  showSpeakerDrawer: boolean;
-  onToggleSpeakerDrawer: () => void;
   showSeatManager: boolean;
   onToggleSeatManager: () => void;
 }
@@ -42,8 +39,6 @@ function formatTime(totalSeconds: number): string {
 export function SessionControlBar({
   projectorMode,
   onToggleProjectorMode,
-  showSpeakerDrawer,
-  onToggleSpeakerDrawer,
   showSeatManager,
   onToggleSeatManager,
 }: SessionControlBarProps) {
@@ -252,20 +247,6 @@ export function SessionControlBar({
               <Wifi className="w-3 h-3" />
               {onlineCount}
             </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleSpeakerDrawer}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold border transition-colors ${
-              showSpeakerDrawer
-                ? 'bg-eco-teal text-white border-eco-teal'
-                : 'bg-white text-navy border-hairline hover:bg-cream'
-            }`}
-            title="Toggle Last-In, First-On-Mic Speaker Queue"
-          >
-            <Mic className="w-3.5 h-3.5" />
-            Mic Queue
           </button>
 
           <button

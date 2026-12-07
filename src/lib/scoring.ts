@@ -59,60 +59,6 @@ export function computeVoiceProfile(
   };
 }
 
-/**
- * "Last-In, First-On-Mic" speaker queue:
- * Reverse arrival order (latest joinedAt first), alternating Online and In-Room speakers.
- * Participants marked 'grace' are shifted down by their graceCount; 'spoken' appear at the end.
- */
-export function buildSpeakerQueue(participants: Participant[]): Participant[] {
-  const active = participants.filter((p) => p.spokenStatus !== 'spoken');
-  const spoken = participants
-    .filter((p) => p.spokenStatus === 'spoken')
-    .sort((a, b) => b.joinedAt - a.joinedAt);
-
-  const online = active
-    .filter((p) => p.attendance === 'Online')
-    .sort((a, b) => {
-      if (a.graceCount !== b.graceCount) return a.graceCount - b.graceCount;
-      return b.joinedAt - a.joinedAt;
-    });
-
-  const inRoom = active
-    .filter((p) => p.attendance === 'In-Room')
-    .sort((a, b) => {
-      if (a.graceCount !== b.graceCount) return a.graceCount - b.graceCount;
-      return b.joinedAt - a.joinedAt;
-    });
-
-  const interleaved: Participant[] = [];
-  // Start with whichever attendance group has the absolute latest arrival
-  let pickOnlineFirst = true;
-  if (online.length > 0 && inRoom.length > 0) {
-    pickOnlineFirst = online[0].joinedAt >= inRoom[0].joinedAt;
-  } else if (inRoom.length > 0) {
-    pickOnlineFirst = false;
-  }
-
-  let oi = 0;
-  let ri = 0;
-  let turnOnline = pickOnlineFirst;
-
-  while (oi < online.length || ri < inRoom.length) {
-    if (turnOnline && oi < online.length) {
-      interleaved.push(online[oi++]);
-    } else if (!turnOnline && ri < inRoom.length) {
-      interleaved.push(inRoom[ri++]);
-    } else if (oi < online.length) {
-      interleaved.push(online[oi++]);
-    } else if (ri < inRoom.length) {
-      interleaved.push(inRoom[ri++]);
-    }
-    turnOnline = !turnOnline;
-  }
-
-  return [...interleaved, ...spoken];
-}
-
 function pairComplementarityScore(
   a: Participant,
   b: Participant,

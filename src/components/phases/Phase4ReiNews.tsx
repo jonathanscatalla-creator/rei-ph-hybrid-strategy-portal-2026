@@ -45,20 +45,10 @@ export function Phase4ReiNews({ role, projectorMode = false }: Phase4ReiNewsProp
     return map;
   }, [state.participants]);
 
-  // Order pairs for Plenary Broadcast using "Last-In, First-On-Mic" (latest joinedAt member first)
+  // Order pairs for Plenary Broadcast by room number
   const broadcastOrderedPairs = useMemo(() => {
-    return [...state.pairs].sort((a, b) => {
-      const maxA = Math.max(
-        0,
-        ...a.memberIds.map((id) => participantMap.get(id)?.joinedAt ?? 0)
-      );
-      const maxB = Math.max(
-        0,
-        ...b.memberIds.map((id) => participantMap.get(id)?.joinedAt ?? 0)
-      );
-      return maxB - maxA;
-    });
-  }, [state.pairs, participantMap]);
+    return [...state.pairs].sort((a, b) => a.roomNumber - b.roomNumber);
+  }, [state.pairs]);
 
   const activeBroadcastPair = state.broadcastPairId
     ? broadcastOrderedPairs.find((p) => p.id === state.broadcastPairId) ?? null
@@ -109,7 +99,7 @@ export function Phase4ReiNews({ role, projectorMode = false }: Phase4ReiNewsProp
         <div className="flex flex-wrap items-center justify-between gap-3 no-print">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold uppercase tracking-wider">
             <Radio className="w-3.5 h-3.5 animate-pulse" />
-            Plenary Broadcast · Anchor Order {idx + 1} of {broadcastOrderedPairs.length} (Last-In First)
+            Plenary Broadcast · Desk {idx + 1} of {broadcastOrderedPairs.length}
           </div>
 
           {role === 'facilitator' && (

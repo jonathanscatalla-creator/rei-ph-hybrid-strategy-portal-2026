@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { ArrowLeft, KeyRound, ShieldCheck } from 'lucide-react';
 import { useWorkshop } from '@/context/WorkshopContext';
 import { SessionControlBar } from '@/components/facilitator/SessionControlBar';
-import { SpeakerQueueWidget } from '@/components/facilitator/SpeakerQueueWidget';
 import { SeatManagerWidget } from '@/components/facilitator/SeatManagerWidget';
 import { PhaseStage } from '@/components/PhaseStage';
 
@@ -18,7 +17,6 @@ export default function FacilitatorPage() {
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
   const [projectorMode, setProjectorMode] = useState(false);
-  const [showSpeakerDrawer, setShowSpeakerDrawer] = useState(false);
   const [showSeatManager, setShowSeatManager] = useState(false);
 
   useEffect(() => {
@@ -114,8 +112,6 @@ export default function FacilitatorPage() {
       <SessionControlBar
         projectorMode={projectorMode}
         onToggleProjectorMode={() => setProjectorMode((prev) => !prev)}
-        showSpeakerDrawer={showSpeakerDrawer}
-        onToggleSpeakerDrawer={() => setShowSpeakerDrawer((prev) => !prev)}
         showSeatManager={showSeatManager}
         onToggleSeatManager={() => setShowSeatManager((prev) => !prev)}
       />
@@ -123,12 +119,6 @@ export default function FacilitatorPage() {
       {showSeatManager && !projectorMode && (
         <div className="no-print max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
           <SeatManagerWidget />
-        </div>
-      )}
-
-      {showSpeakerDrawer && !projectorMode && (
-        <div className="no-print max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
-          <SpeakerQueueWidget />
         </div>
       )}
 

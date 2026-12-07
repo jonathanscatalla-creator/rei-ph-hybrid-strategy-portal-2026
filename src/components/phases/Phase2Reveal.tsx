@@ -7,7 +7,6 @@ import { useWorkshop } from '@/context/WorkshopContext';
 import { computeVoiceProfile } from '@/lib/scoring';
 import { ThreeHorizonsDiagram } from '@/components/illustrations/ThreeHorizonsDiagram';
 import { PersonalVoiceProfileCard } from '@/components/phases/PersonalVoiceProfileCard';
-import { SpeakerQueueWidget } from '@/components/facilitator/SpeakerQueueWidget';
 import type { HorizonKey } from '@/types/workshop';
 
 interface Phase2RevealProps {
@@ -17,7 +16,7 @@ interface Phase2RevealProps {
 
 const HORIZONS: HorizonKey[] = ['H1', 'H2', 'H3'];
 
-export function Phase2Reveal({ role, projectorMode = false }: Phase2RevealProps) {
+export function Phase2Reveal({ role }: Phase2RevealProps) {
   const { state, currentParticipant } = useWorkshop();
   const [selectedHorizon, setSelectedHorizon] = useState<HorizonKey | null>(null);
 
@@ -62,9 +61,6 @@ export function Phase2Reveal({ role, projectorMode = false }: Phase2RevealProps)
           coalition needs all three in creative tension.
         </p>
       </div>
-
-      {/* Facilitator Last-In, First-On-Mic Spotlight */}
-      {role === 'facilitator' && !projectorMode && <SpeakerQueueWidget compact />}
 
       {/* Main Split Stage: Scoreboard on the LEFT · Interactive 3 Horizons Graphic on the RIGHT */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

@@ -35,8 +35,6 @@ export type PhaseId =
   | 'phase-5'
   | 'phase-6';
 
-export type SpokenStatus = 'queued' | 'spoken' | 'grace';
-
 export interface Participant {
   id: string;
   nickname: string;
@@ -45,8 +43,6 @@ export interface Participant {
   joinedAt: number;
   rankings: Partial<Record<MoveNumber, MoveRanking>>;
   lockedMoves: MoveNumber[];
-  spokenStatus: SpokenStatus;
-  graceCount: number;
 }
 
 export interface VoiceProfile {
