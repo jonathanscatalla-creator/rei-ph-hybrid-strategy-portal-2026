@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { MapPin, UserMinus, Users, Wifi } from 'lucide-react';
+import React, { useState } from 'react';
+import { MapPin, UserMinus, UserX, Users, Wifi } from 'lucide-react';
 import { useWorkshop } from '@/context/WorkshopContext';
 
 export function SeatManagerWidget() {
@@ -11,7 +11,9 @@ export function SeatManagerWidget() {
     isSessionFull,
     remainingSeats,
     removeParticipant,
+    resetSignUps,
   } = useWorkshop();
+  const [confirmClearAll, setConfirmClearAll] = useState(false);
 
   const sorted = [...state.participants].sort((a, b) => a.joinedAt - b.joinedAt);
   const pct = Math.min(100, Math.round((sorted.length / maxParticipants) * 100));
@@ -39,26 +41,51 @@ export function SeatManagerWidget() {
           </div>
         </div>
 
-        <div className="w-full sm:w-44 space-y-1">
-          <div className="flex justify-between text-[11px] font-bold">
-            <span className={isSessionFull ? 'text-red-600' : 'text-navy'}>
-              {isSessionFull ? 'FULL' : `${pct}% Filled`}
-            </span>
-            <span className="font-mono text-muted-slate">
-              {sorted.length}/{maxParticipants}
-            </span>
-          </div>
-          <div className="w-full h-2 rounded-full bg-cream border border-hairline overflow-hidden">
-            <div
-              className={`h-full transition-all duration-300 ${
-                isSessionFull
-                  ? 'bg-red-600'
-                  : sorted.length >= 16
-                    ? 'bg-hillside-ochre'
-                    : 'bg-eco-teal'
+        <div className="flex flex-wrap items-center gap-3">
+          {sorted.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                if (confirmClearAll) {
+                  resetSignUps();
+                  setConfirmClearAll(false);
+                } else {
+                  setConfirmClearAll(true);
+                }
+              }}
+              onBlur={() => setConfirmClearAll(false)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold border transition-colors ${
+                confirmClearAll
+                  ? 'bg-red-600 text-white border-red-600'
+                  : 'bg-white text-red-700 border-red-200 hover:bg-red-50'
               }`}
-              style={{ width: `${pct}%` }}
-            />
+            >
+              <UserX className="w-3.5 h-3.5" />
+              {confirmClearAll ? 'Confirm Reset All Sign-Ups?' : 'Reset All Sign-Ups'}
+            </button>
+          )}
+
+          <div className="w-full sm:w-44 space-y-1">
+            <div className="flex justify-between text-[11px] font-bold">
+              <span className={isSessionFull ? 'text-red-600' : 'text-navy'}>
+                {isSessionFull ? 'FULL' : `${pct}% Filled`}
+              </span>
+              <span className="font-mono text-muted-slate">
+                {sorted.length}/{maxParticipants}
+              </span>
+            </div>
+            <div className="w-full h-2 rounded-full bg-cream border border-hairline overflow-hidden">
+              <div
+                className={`h-full transition-all duration-300 ${
+                  isSessionFull
+                    ? 'bg-red-600'
+                    : sorted.length >= 16
+                      ? 'bg-hillside-ochre'
+                      : 'bg-eco-teal'
+                }`}
+                style={{ width: `${pct}%` }}
+              />
+            </div>
           </div>
         </div>
       </div>

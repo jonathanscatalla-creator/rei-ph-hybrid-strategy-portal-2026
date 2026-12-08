@@ -11,6 +11,7 @@ import React, {
 } from 'react';
 import {
   createEmptySessionState,
+  createInitialPuzzleTiles,
   MAX_PARTICIPANTS,
   PHASES,
 } from '@/data/workshopContent';
@@ -92,6 +93,8 @@ interface WorkshopContextValue {
   moveParticipantToPair: (participantId: string, targetPairId: string) => void;
   setBroadcastPair: (pairId: string | null) => void;
   toggleCollabLinksUnlocked: () => void;
+  clearBoard: () => void;
+  resetSignUps: () => void;
   resetEntireSession: () => void;
 }
 
@@ -565,9 +568,61 @@ export function WorkshopProvider({ children }: { children: React.ReactNode }) {
     }));
   }, [commit]);
 
+  const clearBoard = useCallback(() => {
+    commit((prev) => ({
+      ...prev,
+      participants: prev.participants.map((p) => ({
+        ...p,
+        rankings: {},
+        lockedMoves: [],
+      })),
+      reflections: [],
+      pairs: [],
+      broadcastPairId: null,
+      puzzleTiles: createInitialPuzzleTiles(),
+      collabLinks: [],
+      missingPieces: [],
+      focusedHorizon: null,
+    }));
+  }, [commit]);
+
+  const resetSignUps = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.removeItem(PARTICIPANT_ID_KEY);
+    }
+    setCurrentParticipantId(null);
+    commit((prev) => ({
+      ...prev,
+      activePhase: 'phase-0',
+      participants: [],
+      pairs: [],
+      broadcastPairId: null,
+      timer: {
+        secondsRemaining: 5 * 60,
+        durationSeconds: 5 * 60,
+        isRunning: false,
+        lastUpdatedAt: Date.now(),
+      },
+    }));
+  }, [commit]);
+
   const resetEntireSession = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.localStorage.removeItem(PARTICIPANT_ID_KEY);
+    }
+    setCurrentParticipantId(null);
     commit(() => createEmptySessionState());
   }, [commit]);
+
+  // Clear stale local participant ID if facilitator resets sign-ups or removes this seat
+  useEffect(() => {
+    if (hydrated && currentParticipantId && !currentParticipant) {
+      if (typeof window !== 'undefined') {
+        window.localStorage.removeItem(PARTICIPANT_ID_KEY);
+      }
+      setCurrentParticipantId(null);
+    }
+  }, [hydrated, currentParticipantId, currentParticipant]);
 
   const value: WorkshopContextValue = {
     state,
@@ -602,6 +657,8 @@ export function WorkshopProvider({ children }: { children: React.ReactNode }) {
     moveParticipantToPair,
     setBroadcastPair,
     toggleCollabLinksUnlocked,
+    clearBoard,
+    resetSignUps,
     resetEntireSession,
   };
 
